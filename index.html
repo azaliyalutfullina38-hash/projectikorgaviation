@@ -319,7 +319,8 @@ addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(
   document.querySelectorAll('.pic[data-img]').forEach(b=>{
     const im=new Image();im.alt=b.dataset.w;im.loading='lazy';
     im.onload=()=>{b.appendChild(im);requestAnimationFrame(()=>im.classList.add('ok'))};
-    im.src='img/'+encodeURIComponent(b.dataset.img);
+    im.onerror=()=>console.warn('Нет файла: '+b.dataset.img);
+    im.src=encodeURIComponent(b.dataset.img);
   });
 })();
 
