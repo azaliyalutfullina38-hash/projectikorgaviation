@@ -13,21 +13,16 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background
 img{max-width:100%;display:block}
 canvas#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
 
-/* Навигация: прокручиваемая лента */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;gap:6px;overflow-x:auto;
-  padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));
-  background:rgba(5,11,26,.85);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff18;scrollbar-width:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(5,11,26,.85);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff18;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;color:var(--text);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:30px;background:#ffffff10}
 nav a:active{background:var(--accent);color:#0b1d3a}
 
-/* Hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;padding:80px 18px 60px}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,#4fd1ff33,transparent 50%),radial-gradient(circle at 20% 80%,#ffb34733,transparent 50%),url('https://commons.wikimedia.org/wiki/Special:FilePath/Tupolev%20Tu-104B.jpg?width=900') center/cover;
-  filter:brightness(.4) saturate(1.2);animation:zoom 20s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,#4fd1ff44,transparent 50%),radial-gradient(circle at 20% 80%,#ffb34744,transparent 50%),#0b1d3a center/cover;animation:zoom 20s ease-in-out infinite alternate;transition:filter 1s}
+.hero-bg.has-img{filter:brightness(.4) saturate(1.2)}
 @keyframes zoom{to{transform:scale(1.15)}}
-.hero h1{position:relative;font-size:clamp(2rem,9vw,3.6rem);line-height:1.15;font-weight:900;
-  background:linear-gradient(90deg,var(--accent),#fff,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp 1s ease both}
+.hero h1{position:relative;font-size:clamp(2rem,9vw,3.6rem);line-height:1.15;font-weight:900;background:linear-gradient(90deg,var(--accent),#fff,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp 1s ease both}
 .hero p{position:relative;color:var(--muted);margin-top:16px;font-size:1.05rem;animation:fadeUp 1.4s ease both}
 .plane{position:absolute;font-size:34px;top:22%;left:-80px;animation:fly 12s linear infinite}
 @keyframes fly{to{left:110%;transform:translateY(-40px)}}
@@ -40,32 +35,28 @@ h2{font-size:clamp(1.6rem,7vw,2.4rem);line-height:1.2;margin-bottom:12px;text-al
 h2 span{color:var(--accent)}
 .lead{max-width:720px;margin:0 auto 30px;text-align:center;color:var(--muted)}
 
-/* Карточки */
 .grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:1100px;margin:0 auto}
 .card{background:var(--panel);border:1px solid #ffffff1c;border-radius:20px;overflow:hidden;transition:transform .3s}
 .card:active{transform:scale(.98)}
-.card .pic{height:200px;display:flex;align-items:center;justify-content:center;font-size:64px;
-  background:linear-gradient(135deg,#16355f,#0b1d3a)}
-.card .pic img{width:100%;height:100%;object-fit:cover}
+.pic{position:relative;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#16355f,#0b1d3a);overflow:hidden}
+.card .pic{height:210px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,transform .6s}
+.pic img.ok{opacity:1}
+.card:hover .pic img{transform:scale(1.05)}
 .card .body{padding:16px 18px 20px}
 .card h3{color:var(--accent);margin-bottom:6px;font-size:1.15rem}
 .card p{color:var(--muted);font-size:.96rem}
 
-/* Статистика */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:700px;margin:0 auto}
 .stat{background:var(--panel);padding:20px 10px;border-radius:18px;text-align:center;border:1px solid #ffffff1c}
 .stat:last-child{grid-column:span 2}
 .stat b{display:block;font-size:2rem;color:var(--accent)}
 .stat span{color:var(--muted);font-size:.9rem}
 
-/* Галерея: свайп */
 .gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none;margin-top:26px}
 .gallery::-webkit-scrollbar{display:none}
-.gallery .pic{flex:none;width:78%;height:210px;scroll-snap-align:center;border-radius:18px;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,#16355f,#0b1d3a)}
-.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery .pic{flex:none;width:78%;height:210px;scroll-snap-align:center;border-radius:18px;font-size:56px}
 
-/* Таймлайн: вертикальный слева */
 .timeline{position:relative;max-width:700px;margin:0 auto;padding-left:34px}
 .timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),var(--accent2))}
 .tl-item{position:relative;padding:8px 0 28px;opacity:0;transform:translateY(30px);transition:.7s}
@@ -74,10 +65,8 @@ h2 span{color:var(--accent)}
 .year{font-size:1.7rem;font-weight:800;color:var(--accent2)}
 .tl-item p{color:var(--muted)}
 
-/* Викторина */
 .quiz{text-align:center;background:linear-gradient(135deg,#ffb34725,#4fd1ff25);border-radius:26px;margin:20px 14px;padding:50px 18px}
-.btn{display:block;width:100%;max-width:360px;margin:24px auto 0;padding:18px 20px;font-size:1.15rem;font-weight:800;color:#0b1d3a;
-  background:linear-gradient(90deg,var(--accent),#ffe08a);border-radius:60px;text-decoration:none;animation:pulse 2s infinite}
+.btn{display:block;width:100%;max-width:360px;margin:24px auto 0;padding:18px 20px;font-size:1.15rem;font-weight:800;color:#0b1d3a;background:linear-gradient(90deg,var(--accent),#ffe08a);border-radius:60px;text-decoration:none;animation:pulse 2s infinite}
 .btn:active{transform:scale(.96)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #ffb347aa}70%{box-shadow:0 0 0 20px #ffb34700}100%{box-shadow:0 0 0 0 #ffb34700}}
 
@@ -89,7 +78,6 @@ footer li{color:var(--text)}
 .reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.2,.7,.2,1)}
 .reveal.show{opacity:1;transform:none}
 
-/* Планшеты и ПК */
 @media(min-width:700px){
   section{padding:90px 6%}
   .grid{grid-template-columns:repeat(2,1fr);gap:24px}
@@ -109,7 +97,7 @@ footer li{color:var(--text)}
 </nav>
 
 <header class="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-bg" data-bg="Tupolev Tu-104"></div>
   <div class="plane">✈</div>
   <h1>Авиация: от СССР до будущего</h1>
   <p>Путь отечественной авиации — от «Туполевых» и «Аэрофлота» до сверхзвука 2045 года</p>
@@ -120,10 +108,12 @@ footer li{color:var(--text)}
   <h2>Гражданская авиация <span>СССР</span></h2>
   <p class="lead">Для огромной страны самолёт был не роскошью, а необходимостью. Государство строило машины всех размеров — от «кукурузников» до лайнеров.</p>
   <div class="grid">
-    <div class="card reveal"><div class="pic">✈<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tupolev%20Tu-104B.jpg?width=640" alt="Ту-104" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Ту-104 · 1956</h3><p>Один из первых реактивных пассажирских самолётов в мире. Время в пути сократилось в разы.</p></div></div>
-    <div class="card reveal"><div class="pic">🛩<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Antonov%20An-2.jpg?width=640" alt="Ан-2" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Ан-2 и Ан-24</h3><p>Связь с деревнями и районными центрами по всей стране.</p></div></div>
-    <div class="card reveal"><div class="pic">🚀<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tupolev%20Tu-144.jpg?width=640" alt="Ту-144" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Ту-144 · 1968</h3><p>Первый в мире сверхзвуковой пассажирский самолёт. Возил пассажиров лишь в 1977–1978 годах.</p></div></div>
-    <div class="card reveal"><div class="pic">🌍<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ilyushin%20Il-62.jpg?width=640" alt="Ил-62" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>«Аэрофлот»</h3><p>Крупнейшая авиакомпания мира. К концу советской эпохи перевозила более ста миллионов пассажиров в год.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Tupolev Tu-104">✈</div><div class="body"><h3>Ту-104 · 1956</h3><p>Один из первых реактивных пассажирских самолётов в мире. Время в пути сократилось в разы.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Antonov An-2">🛩</div><div class="body"><h3>Ан-2 и Ан-24</h3><p>Связь с деревнями и районными центрами по всей стране.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Tupolev Tu-144">🚀</div><div class="body"><h3>Ту-144 · 1968</h3><p>Первый в мире сверхзвуковой пассажирский самолёт. Возил пассажиров лишь в 1977–1978 годах.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Aeroflot Ilyushin Il-62">🌍</div><div class="body"><h3>«Аэрофлот»</h3><p>Крупнейшая авиакомпания мира. К концу советской эпохи перевозила более ста миллионов пассажиров в год.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Ilyushin Il-86">🛫</div><div class="body"><h3>Ил-86</h3><p>Первый советский широкофюзеляжный лайнер.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Tupolev Tu-154">🛬</div><div class="body"><h3>Ту-154</h3><p>Вместе с Ту-134 стал основой перевозок внутри страны.</p></div></div>
   </div>
 </section>
 
@@ -131,10 +121,12 @@ footer li{color:var(--text)}
   <h2>Военная авиация <span>СССР</span></h2>
   <p class="lead">Авиация была вопросом безопасности в годы холодной войны. Над машинами работали Туполев, Микоян, Сухой, Ильюшин, Яковлев, Антонов, Миль и Камов.</p>
   <div class="grid">
-    <div class="card reveal"><div class="pic">🛡<img src="https://commons.wikimedia.org/wiki/Special:FilePath/MiG-21bis.jpg?width=640" alt="МиГ-21" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>МиГ-21</h3><p>Самый массовый сверхзвуковой истребитель в истории: построено более десяти тысяч машин.</p></div></div>
-    <div class="card reveal"><div class="pic">🐍<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi%20Su-27.jpg?width=640" alt="Су-27" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Су-27 · «Кобра»</h3><p>В 1989 году Виктор Пугачёв показал фигуру «кобра» в Ле-Бурже — она потрясла весь мир.</p></div></div>
-    <div class="card reveal"><div class="pic">🦢<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tupolev%20Tu-160.jpg?width=640" alt="Ту-160" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Ту-160 «Белый лебедь»</h3><p>Один из самых крупных и мощных боевых самолётов в мире.</p></div></div>
-    <div class="card reveal"><div class="pic">🚁<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mil%20Mi-24.jpg?width=640" alt="Ми-24" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Ми-8 и Ми-24</h3><p>Ми-8 выпущен тысячами; Ми-24 стал символом боевого вертолёта.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Mikoyan-Gurevich MiG-15">🛡</div><div class="body"><h3>МиГ-15</h3><p>Прославился в Корейской войне и стал неприятным сюрпризом для американцев.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Mikoyan-Gurevich MiG-21">🛡</div><div class="body"><h3>МиГ-21</h3><p>Самый массовый сверхзвуковой истребитель в истории: построено более десяти тысяч машин.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Sukhoi Su-27">🐍</div><div class="body"><h3>Су-27 · «Кобра»</h3><p>В 1989 году Виктор Пугачёв показал фигуру «кобра» в Ле-Бурже — она потрясла весь мир.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Tupolev Tu-160">🦢</div><div class="body"><h3>Ту-160 «Белый лебедь»</h3><p>Один из самых крупных и мощных боевых самолётов в мире.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Antonov An-225 Mriya">📦</div><div class="body"><h3>Ан-225 «Мрия»</h3><p>Перевозила грузы, которые не брал никто другой. Уничтожена в 2022 году.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Mil Mi-24">🚁</div><div class="body"><h3>Ми-8 и Ми-24</h3><p>Ми-8 выпущен тысячами; Ми-24 стал символом боевого вертолёта.</p></div></div>
   </div>
 </section>
 
@@ -142,8 +134,8 @@ footer li{color:var(--text)}
   <h2>Россия: падение и <span>восстановление</span></h2>
   <p class="lead">После 1991 года отрасль пережила тяжёлый кризис. В 2006 году предприятия объединили в ОАК — попытка собрать отрасль заново. В 2022 году санкции перекрыли поставки, и был взят курс на импортозамещение.</p>
   <div class="grid">
-    <div class="card reveal"><div class="pic">✈<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi%20Superjet%20100.jpg?width=640" alt="Superjet 100" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Sukhoi Superjet 100</h3><p>Первый полёт в 2008 году, пассажиры с 2011 года. Региональный лайнер примерно на сто мест.</p></div></div>
-    <div class="card reveal"><div class="pic">✈<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Irkut%20MC-21.jpg?width=640" alt="МС-21" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>МС-21</h3><p>Первый полёт в 2017 году. Среднемагистральный самолёт с композитным крылом — конкурент A320 и 737.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Sukhoi Superjet 100">✈</div><div class="body"><h3>Sukhoi Superjet 100</h3><p>Первый полёт в 2008 году, пассажиры с 2011 года. Региональный лайнер примерно на сто мест.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Irkut MC-21">✈</div><div class="body"><h3>МС-21</h3><p>Первый полёт в 2017 году. Среднемагистральный самолёт с композитным крылом — конкурент A320 и 737.</p></div></div>
   </div>
 </section>
 
@@ -156,18 +148,21 @@ footer li{color:var(--text)}
   </div>
   <p class="lead" style="margin-top:34px">Ил-114-300 получил сертификат в июне 2026 года, первый заказчик — «Арктические авиалинии». Главное достижение — собственные двигатели ПД-14 и ПД-8. Главная трудность — наладить крупную серию.</p>
   <div class="gallery">
-    <div class="pic">✈<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ilyushin%20Il-114.jpg?width=640" alt="Ил-114" loading="lazy" onerror="this.remove()"></div>
-    <div class="pic">✈<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tupolev%20Tu-214.jpg?width=640" alt="Ту-214" loading="lazy" onerror="this.remove()"></div>
-    <div class="pic">⚙<img src="https://commons.wikimedia.org/wiki/Special:FilePath/PD-14.jpg?width=640" alt="ПД-14" loading="lazy" onerror="this.remove()"></div>
+    <div class="pic" data-q="Ilyushin Il-114">✈</div>
+    <div class="pic" data-q="Tupolev Tu-214">✈</div>
+    <div class="pic" data-q="Aviadvigatel PD-14">⚙</div>
   </div>
 </section>
 
 <section id="military2">
   <h2>Военная авиация <span>сегодня</span></h2>
   <div class="grid">
-    <div class="card reveal"><div class="pic">🥷<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi%20Su-57.jpg?width=640" alt="Су-57" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Су-57</h3><p>Истребитель пятого поколения с пониженной заметностью. Новые партии передавались в войска в 2026 году.</p></div></div>
-    <div class="card reveal"><div class="pic">🎯<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sukhoi%20Su-35S.jpg?width=640" alt="Су-35С" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Су-35С и Су-30СМ</h3><p>Глубокое развитие Су-27 с мощным радаром и сверхманёвренностью.</p></div></div>
-    <div class="card reveal"><div class="pic">🚁<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kamov%20Ka-52.jpg?width=640" alt="Ка-52" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Ка-52 и Ми-28</h3><p>Боевые вертолёты нового поколения.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Sukhoi Su-57">🥷</div><div class="body"><h3>Су-57</h3><p>Истребитель пятого поколения с пониженной заметностью. Новые партии передавались в войска в 2026 году.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Sukhoi Su-35">🎯</div><div class="body"><h3>Су-35С и Су-30СМ</h3><p>Глубокое развитие Су-27 с мощным радаром и сверхманёвренностью.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Sukhoi Su-34">💥</div><div class="body"><h3>Су-34</h3><p>Фронтовой бомбардировщик.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Kamov Ka-52">🚁</div><div class="body"><h3>Ка-52 и Ми-28</h3><p>Боевые вертолёты нового поколения.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Sukhoi S-70 Okhotnik">🛸</div><div class="body"><h3>С-70 «Охотник»</h3><p>Тяжёлый ударный беспилотник.</p></div></div>
+    <div class="card reveal"><div class="pic" data-q="Tupolev Tu-95">🛩</div><div class="body"><h3>Ту-95 и Ту-160М</h3><p>Дальняя авиация: Ту-95 впервые взлетел в 1952 году и служит до сих пор.</p></div></div>
   </div>
   <p class="lead" style="margin-top:30px">Россия входит в тройку ведущих военно-авиационных держав вместе с США и Китаем, однако санкции и темпы производства остаются ограничением.</p>
 </section>
@@ -195,12 +190,46 @@ footer li{color:var(--text)}
     <li>Агдеева Азалия</li><li>Клюкин Радель</li><li>Рослов Илья</li>
     <li>Савельев Никита</li><li>Хайрутдинов Артур</li><li>Шамсуллин Марсель</li>
   </ul>
-  <p style="margin-top:24px;font-size:.9rem">© 2026 · Авиация: от СССР до будущего</p>
+  <p style="margin-top:24px;font-size:.9rem">© 2026 · Авиация: от СССР до будущего<br>Фотографии: Wikimedia Commons</p>
 </footer>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal,.tl-item').forEach(el=>io.observe(el));
+
+const API='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=800&gsrsearch=';
+const cache={};
+function getImg(q){
+  if(cache[q])return cache[q];
+  const saved=sessionStorage.getItem('av_'+q);
+  if(saved)return cache[q]=Promise.resolve(saved);
+  return cache[q]=fetch(API+encodeURIComponent(q+' filetype:bitmap'))
+    .then(r=>r.json())
+    .then(d=>{
+      const pages=Object.values((d.query&&d.query.pages)||{}).sort((a,b)=>a.index-b.index);
+      const hit=pages.find(p=>{const i=p.imageinfo&&p.imageinfo[0];
+        return i&&i.mime==='image/jpeg'&&i.width>=800&&i.width>i.height});
+      const url=hit&&hit.imageinfo[0].thumburl;
+      if(url)sessionStorage.setItem('av_'+q,url);
+      return url||null;
+    }).catch(()=>null);
+}
+document.querySelectorAll('[data-q]').forEach(box=>{
+  getImg(box.dataset.q).then(url=>{
+    if(!url)return;
+    const im=new Image();im.alt=box.dataset.q;im.loading='lazy';im.referrerPolicy='no-referrer';
+    im.onload=()=>{box.appendChild(im);requestAnimationFrame(()=>im.classList.add('ok'))};
+    im.src=url;
+  });
+});
+document.querySelectorAll('[data-bg]').forEach(el=>{
+  getImg(el.dataset.bg).then(url=>{
+    if(!url)return;
+    const im=new Image();
+    im.onload=()=>{el.style.backgroundImage=`radial-gradient(circle at 70% 20%,#4fd1ff44,transparent 50%),url('${url}')`;el.classList.add('has-img')};
+    im.src=url;
+  });
+});
 
 const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,s=[];
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
