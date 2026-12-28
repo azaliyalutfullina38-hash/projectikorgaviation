@@ -14,22 +14,22 @@ img,svg{max-width:100%;display:block}
 canvas#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
 #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:200;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--accent)}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;gap:6px;overflow-x:auto;padding:12px 12px 10px;padding-top:max(12px,env(safe-area-inset-top));background:rgba(5,11,26,.82);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18;scrollbar-width:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;gap:6px;overflow-x:auto;padding:12px 12px 10px;padding-top:max(12px,env(safe-area-inset-top));background:rgba(5,11,26,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;color:var(--text);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:30px;background:#ffffff10;transition:.3s}
 nav a.on{background:var(--accent);color:#0b1d3a}
 
-/* HERO без фото */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;padding:90px 18px 70px;
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;padding:90px 18px 70px;
   background:radial-gradient(circle at 75% 15%,#4fd1ff40,transparent 45%),radial-gradient(circle at 15% 85%,#ffb34740,transparent 45%)}
 .cloud{position:absolute;left:-340px;width:280px;height:80px;border-radius:50px;background:#ffffff16;filter:blur(18px);animation:drift linear infinite}
 .cloud:nth-of-type(1){top:15%;animation-duration:40s}
 .cloud:nth-of-type(2){top:60%;animation-duration:55s;width:360px}
 .cloud:nth-of-type(3){top:80%;animation-duration:46s;height:100px}
 @keyframes drift{to{transform:translateX(140vw)}}
-.jet{position:absolute;top:24%;left:-140px;width:90px;animation:fly 11s linear infinite;filter:drop-shadow(0 0 14px #4fd1ff)}
-.jet::before{content:"";position:absolute;right:80%;top:48%;width:220px;height:3px;background:linear-gradient(90deg,transparent,#ffffffaa)}
-@keyframes fly{to{left:118%;transform:translateY(-70px) rotate(-5deg)}}
+.jetwrap{position:absolute;top:24%;left:-140px;animation:fly 11s linear infinite}
+.jet{width:90px;transform:rotate(90deg);filter:drop-shadow(0 0 14px #4fd1ff)}
+.jetwrap::before{content:"";position:absolute;right:75%;top:48%;width:220px;height:3px;background:linear-gradient(90deg,transparent,#ffffffaa)}
+@keyframes fly{to{left:118%;transform:translateY(-70px)}}
 .badge{display:inline-block;padding:6px 16px;border:1px solid #ffffff44;border-radius:30px;font-size:.85rem;color:var(--accent2);margin-bottom:18px;animation:up .8s both}
 .hero h1{font-size:clamp(2.2rem,9.5vw,4.6rem);line-height:1.1;font-weight:900;background:linear-gradient(90deg,var(--accent),#fff,var(--accent2),var(--accent));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1s both,shine 6s linear infinite}
 @keyframes shine{to{background-position:300%}}
@@ -47,7 +47,6 @@ h2{font-size:clamp(1.6rem,7vw,2.6rem);line-height:1.2;margin-bottom:12px;text-al
 h2 span{color:var(--accent)}
 .lead{max-width:720px;margin:0 auto 30px;text-align:center;color:var(--muted)}
 
-/* Карточки */
 .grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:1150px;margin:0 auto}
 .card{background:var(--panel);border:1px solid #ffffff1c;border-radius:22px;overflow:hidden;transition:transform .3s,box-shadow .3s}
 .card:hover{box-shadow:0 18px 40px #4fd1ff2a;transform:translateY(-6px)}
@@ -62,7 +61,6 @@ h2 span{color:var(--accent)}
 .card h3{color:var(--accent);margin-bottom:6px;font-size:1.15rem}
 .card p{color:var(--muted);font-size:.96rem}
 
-/* Цифры */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:0 auto}
 .stat{background:var(--panel);padding:20px 10px;border-radius:18px;text-align:center;border:1px solid #ffffff1c}
 .stat b{display:block;font-size:2.1rem;color:var(--accent)}
@@ -72,7 +70,6 @@ h2 span{color:var(--accent)}
 .gallery::-webkit-scrollbar{display:none}
 .gallery .pic{flex:none;width:78%;height:220px;scroll-snap-align:center;border-radius:18px}
 
-/* Скорость */
 .speed{max-width:760px;margin:0 auto;background:var(--panel);border:1px solid #ffffff1c;border-radius:22px;padding:22px 18px}
 .row{margin-bottom:16px}.row:last-of-type{margin-bottom:0}
 .row .t{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:6px}
@@ -81,17 +78,15 @@ h2 span{color:var(--accent)}
 .bar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
 .note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:14px}
 
-/* Факты */
 .flips{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:0 auto}
 .flip{perspective:900px;height:170px;cursor:pointer}
-.flip .in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .flip.on .in{transform:rotateY(180deg)}
 .flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;border:1px solid #ffffff22}
 .flip .f{background:linear-gradient(135deg,#16355f,#0b1d3a);flex-direction:column;gap:6px;font-size:2.2rem}
 .flip .f small{font-size:.85rem;color:var(--muted)}
-.flip .b{transform:rotateY(180deg);background:linear-gradient(135deg,#ffb34730,#4fd1ff30);font-size:.9rem}
+.flip .b{transform:rotateY(180deg);background:linear-gradient(135deg,#1c3a63,#2a3f55);font-size:.9rem}
 
-/* Таймлайн */
 .timeline{position:relative;max-width:700px;margin:0 auto;padding-left:34px}
 .timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),var(--accent2))}
 .tl{position:relative;padding:8px 0 30px;opacity:0;transform:translateY(30px);transition:.7s}
@@ -101,7 +96,6 @@ h2 span{color:var(--accent)}
 .tl p{color:var(--muted)}
 .tl .pic{height:170px;border-radius:16px;margin-top:10px}
 
-/* Игра */
 .game{max-width:480px;margin:0 auto;background:var(--panel);border:1px solid #ffffff22;border-radius:26px;padding:14px;box-shadow:0 0 60px #4fd1ff22}
 .hud{display:flex;justify-content:space-between;font-weight:700;padding:4px 8px 12px}
 .hud b{color:var(--accent)}
@@ -113,7 +107,6 @@ h2 span{color:var(--accent)}
 .over p{color:var(--muted);font-size:.92rem}
 .gbtn{border:0;font:inherit;font-weight:800;padding:14px 34px;border-radius:40px;background:linear-gradient(90deg,var(--accent),#ffe08a);color:#0b1d3a;font-size:1.05rem;margin-top:6px;cursor:pointer}
 
-/* Викторина */
 .quiz{text-align:center;background:linear-gradient(135deg,#ffb34725,#4fd1ff25);border-radius:28px;margin:20px 14px;padding:54px 18px}
 .btn{display:block;width:100%;max-width:360px;margin:24px auto 0;padding:18px 20px;font-size:1.15rem;font-weight:800;color:#0b1d3a;background:linear-gradient(90deg,var(--accent),#ffe08a);border-radius:60px;text-decoration:none;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #ffb347aa}70%{box-shadow:0 0 0 22px #ffb34700}100%{box-shadow:0 0 0 0 #ffb34700}}
@@ -147,7 +140,7 @@ footer li{color:var(--text)}
 <div id="progress"></div>
 <canvas id="sky"></canvas>
 
-<svg width="0" height="0" style="position:absolute"><defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="pl" viewBox="0 0 64 64"><path fill="#fff" d="M32 2c2 0 3 3 3 6v16l24 14v6L35 38v14l7 5v5l-10-3-10 3v-5l7-5V38L5 44v-6l24-14V8c0-3 1-6 3-6z"/></symbol>
 </defs></svg>
 
@@ -159,7 +152,7 @@ footer li{color:var(--text)}
 
 <header class="hero">
   <div class="cloud"></div><div class="cloud"></div><div class="cloud"></div>
-  <svg class="jet" viewBox="0 0 64 64" style="transform:rotate(90deg)"><use href="#pl"/></svg>
+  <div class="jetwrap"><svg class="jet" viewBox="0 0 64 64"><use href="#pl" xlink:href="#pl" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg></div>
   <div class="badge">Сведения на 25 декабря 2026 года</div>
   <h1>Авиация:<br>от СССР до будущего</h1>
   <p>Путь отечественной авиации — от «Туполевых» и «Аэрофлота» до тихого сверхзвука 2045 года</p>
@@ -289,7 +282,7 @@ footer li{color:var(--text)}
 
 <section id="gamesec">
   <h2>Игра: <span>«Ловец звёзд»</span> 🎮</h2>
-  <p class="lead">30 секунд. Веди самолёт пальцем влево-вправо: звёзды ⭐ дают +1, грозовые тучи ⛈ отнимают 2 очка.</p>
+  <p class="lead">30 секунд. Веди самолёт пальцем влево-вправо: золотые звёзды дают +1, тёмные грозовые тучи отнимают 2 очка.</p>
   <div class="game">
     <div class="hud"><span>Очки: <b id="sc">0</b></span><span>Время: <b id="tm">30</b></span><span>Рекорд: <b id="bs">0</b></span></div>
     <div class="stage">
@@ -317,12 +310,10 @@ footer li{color:var(--text)}
 <div id="lb"><img alt=""><span>Нажмите, чтобы закрыть</span></div>
 
 <script>
-/* заглушки-силуэты */
 document.querySelectorAll('.pic[data-w]').forEach(p=>{
   p.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 64 64"><use href="#pl"/></svg>');
 });
 
-/* появление, счётчики, скорость */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;const t=e.target;t.classList.add('show');
   const b=t.querySelector('[data-count]');if(b)count(b);
@@ -334,18 +325,16 @@ function count(el){const end=+el.dataset.count,pl=el.dataset.plus||'',t0=perform
   (function f(n){const p=Math.min((n-t0)/1600,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+pl;if(p<1)requestAnimationFrame(f)})(t0)}
 document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
 
-/* прогресс и меню */
 const pr=document.getElementById('progress'),links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
   let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===cur))},{passive:true});
 
-/* фото: главные изображения статей Википедии, одним запросом */
 (function(){
   const boxes=[...document.querySelectorAll('.pic[data-w]')];
   const titles=[...new Set(boxes.map(b=>b.dataset.w))];
   const url='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=900&titles='+encodeURIComponent(titles.join('|'));
-  const key='av_wiki_v2';
+  const key='av_wiki_v3';
   const apply=map=>boxes.forEach(b=>{const u=map[b.dataset.w];if(!u)return;
     const im=new Image();im.alt=b.dataset.w;im.loading='lazy';im.referrerPolicy='no-referrer';
     im.onload=()=>{b.appendChild(im);requestAnimationFrame(()=>im.classList.add('ok'))};im.src=u});
@@ -362,12 +351,10 @@ addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(
   }).catch(()=>{});
 })();
 
-/* лайтбокс */
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
 document.addEventListener('click',e=>{const im=e.target.closest('.pic img');
   if(im){lbi.src=im.src;lb.classList.add('on')}else if(lb.classList.contains('on'))lb.classList.remove('on')});
 
-/* звёзды */
 const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,s=[];
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
   s=Array.from({length:innerWidth<700?60:120},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,v:Math.random()*.3+.08}))}
@@ -376,7 +363,7 @@ function dr(){x.clearRect(0,0,W,H);x.fillStyle='#fff';
   requestAnimationFrame(dr)}
 addEventListener('resize',rs);rs();dr();
 
-/* ИГРА «Ловец звёзд» */
+/* ИГРА «Ловец звёзд» — фигуры рисуются без эмодзи */
 (function(){
   const cv=document.getElementById('game'),g=cv.getContext('2d');
   const over=document.getElementById('over'),sc=document.getElementById('sc'),tm=document.getElementById('tm'),bs=document.getElementById('bs');
@@ -390,6 +377,19 @@ addEventListener('resize',rs);rs();dr();
   cv.addEventListener('touchstart',e=>{e.preventDefault();pos(e)},{passive:false});
   addEventListener('keydown',e=>{keys[e.key]=1;if(run&&e.key.startsWith('Arrow'))e.preventDefault()});
   addEventListener('keyup',e=>keys[e.key]=0);
+
+  function star(X,Y){
+    g.save();g.translate(X,Y);g.shadowColor='#ffd54a';g.shadowBlur=16;
+    g.fillStyle='#ffd54a';g.strokeStyle='#fff3b0';g.lineWidth=2;g.beginPath();
+    for(let i=0;i<10;i++){const r=i%2?9:20,a=-Math.PI/2+i*Math.PI/5;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}
+    g.closePath();g.fill();g.stroke();g.restore();
+  }
+  function storm(X,Y){
+    g.save();g.translate(X,Y);g.fillStyle='#3a4560';
+    g.beginPath();g.arc(-12,2,13,0,6.283);g.arc(4,-5,16,0,6.283);g.arc(17,3,12,0,6.283);g.rect(-14,2,32,13);g.fill();
+    g.fillStyle='#ffe14a';g.beginPath();g.moveTo(3,6);g.lineTo(-6,22);g.lineTo(1,22);g.lineTo(-3,34);g.lineTo(10,16);g.lineTo(3,16);g.closePath();g.fill();
+    g.restore();
+  }
   function plane(X,Y){g.save();g.translate(X,Y);
     g.fillStyle='#fff';g.beginPath();g.ellipse(0,0,7,28,0,0,6.283);g.fill();
     g.fillStyle='#e8f0ff';g.beginPath();g.moveTo(0,-4);g.lineTo(36,16);g.lineTo(36,23);g.lineTo(0,11);g.lineTo(-36,23);g.lineTo(-36,16);g.closePath();g.fill();
@@ -409,14 +409,13 @@ addEventListener('resize',rs);rs();dr();
     if(spawn<=0){items.push({x:25+Math.random()*(w-50),y:-30,k:Math.random()<.72?'s':'c',v:130+Math.random()*90+(30-left)*3});spawn=.5}
     const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#071a3a');gr.addColorStop(.7,'#1b4b86');gr.addColorStop(1,'#4fa6d8');
     g.fillStyle=gr;g.fillRect(0,0,w,h);
-    g.textAlign='center';g.textBaseline='middle';g.font='38px serif';
     for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*dt;
-      g.fillText(it.k==='s'?'⭐':'⛈',it.x,it.y);
+      if(it.k==='s')star(it.x,it.y);else storm(it.x,it.y);
       const dx=it.x-px,dy=it.y-(h-60);
-      if(dx*dx+dy*dy<1500){score+=it.k==='s'?1:-2;if(score<0)score=0;sc.textContent=score;items.splice(i,1);if(it.k==='c'&&navigator.vibrate)navigator.vibrate(80);continue}
+      if(dx*dx+dy*dy<1800){score+=it.k==='s'?1:-2;if(score<0)score=0;sc.textContent=score;items.splice(i,1);if(it.k==='c'&&navigator.vibrate)navigator.vibrate(80);continue}
       if(it.y>h+40)items.splice(i,1)}
     plane(px,h-60);requestAnimationFrame(loop)}
-  document.getElementById('go').onclick=()=>{px=tx=w/2;items=[];score=0;left=30;spawn=0;sc.textContent=0;tm.textContent=30;over.classList.add('hide');run=true;last=performance.now();requestAnimationFrame(loop)};
+  document.getElementById('go').onclick=()=>{size();px=tx=w/2;items=[];score=0;left=30;spawn=0;sc.textContent=0;tm.textContent=30;over.classList.add('hide');run=true;last=performance.now();requestAnimationFrame(loop)};
 })();
 </script>
 </body>
